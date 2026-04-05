@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:sling="http://sling.apache.org/jcr/sling/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+    jcr:primaryType="nt:unstructured"
+    jcr:title="Properties"
+    sling:resourceType="cq/gui/components/authoring/dialog">
+    <content
+        jcr:primaryType="nt:unstructured"
+        sling:resourceType="granite/ui/components/coral/foundation/fixedcolumns">
+        <items jcr:primaryType="nt:unstructured">
+            <personalData
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="granite/ui/components/coral/foundation/container">
+                <items jcr:primaryType="nt:unstructured">
+                    <!-- Personal fields -->
+                    <firstName
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldLabel="First Name"
+                        name="./firstName"/>
+                    <lastName
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                            fieldLabel="Last Name"
+                            name="./lastName"/>
+                    <emailID
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="granite/ui/components/coral/foundation/form/textarea"
+                            fieldLabel="Email ID"
+                            name="./emailID"/>
+                    <phonenumber
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="granite/ui/components/coral/foundation/form/numberfield"
+                            fieldLabel="Phone Number"
+                            name="./phoneno"/>
+                    <address
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="granite/ui/components/coral/foundation/form/textarea"
+                            fieldLabel="Address"
+                            name="./address"/>
+                    <!-- radio fields -->
+                    <gender
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="granite/ui/components/coral/foundation/form/radiogroup"
+                            name="./gender"
+                            fieldLabel="Gender">
+                        <items jcr:primaryType="nt:unstructured">
+                            <Male
+                                    jcr:primaryType="nt:unstructured"
+                                    sling:resourceType="granite/ui/components/coral/foundation/form/radio"
+                                    text="Male"
+                                    value="male"/>
+                            <Female
+                                    jcr:primaryType="nt:unstructured"
+                                    sling:resourceType="granite/ui/components/coral/foundation/form/radio"
+                                    text="Female"
+                                    value="female"/>
+                            <other
+                                    jcr:primaryType="nt:unstructured"
+                                    sling:resourceType="granite/ui/components/coral/foundation/form/radio"
+                                    text="other"
+                                    value="other"/>
+                        </items>
+                    </gender>
+                    <!-- Normal url link -->
+                    <urlLink
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="granite/ui/components/coral/foundation/form/pathfield"
+                            fieldLabel="Url Link"
+                            name="./urlLink"
+                            rootPath="/content"/>
+                    <!-- Profile Image fields -->
+                    <imagePath
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="granite/ui/components/coral/foundation/form/pathfield"
+                            fieldLabel="Profile Image"
+                            name="./imagePath"
+                            rootPath="/content/dam"
+                            allowUpload="false"/>
+                    <!-- checkbox fields -->
+                    <courseTypes
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
+                            fieldLabel="Course Type">
+
+                        <items jcr:primaryType="nt:unstructured">
+
+                            <parttime
+                                    jcr:primaryType="nt:unstructured"
+                                    sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                    name="./courseTypes"
+                                    text="Part Time"
+                                    value="partTime" />
+
+                            <fulltime
+                                    jcr:primaryType="nt:unstructured"
+                                    sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                    name="./courseTypes"
+                                    text="Full Time"
+                                    value="fullTime" />
+
+                            <occasional
+                                    jcr:primaryType="nt:unstructured"
+                                    sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                    name="./courseTypes"
+                                    text="Occasional"
+                                    value="occasional" />
+
+                        </items>
+                    </courseTypes>
+                    <!-- Multifield fields -->
+                    <educationDetails
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
+                            fieldLabel="Education Details"
+                            composite="{Boolean}true">
+                        <field
+                                jcr:primaryType="nt:unstructured"
+                                sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
+                                name="./educationDetails">
+                            <items jcr:primaryType="nt:unstructured">
+                                <educationLevel
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/select"
+                                        fieldLabel="Education Levels"
+                                        name="./educationLevel">
+                                    <items jcr:primaryType="nt:unstructured">
+                                        <tenth jcr:primaryType="nt:unstructured" text="10th" value="tenth"/>
+                                        <inter jcr:primaryType="nt:unstructured" text="Inter" value="inter"/>
+                                        <degree jcr:primaryType="nt:unstructured" text="Degree" value="degree"/>
+                                        <postdegree jcr:primaryType="nt:unstructured" text="Post Degree" value="postdegree"/>
+                                    </items>
+                                </educationLevel>
+                                <institution
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                        fieldLabel="Institution"
+                                        name="./institution"/>
+                                <year
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                        fieldLabel="Year"
+                                        name="./year"/>
+                                <grade
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                        fieldLabel="Grade/Marks"
+                                        name="./grade"/>
+                            </items>
+                        </field>
+                    </educationDetails>
+                    <courseLevel
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="granite/ui/components/coral/foundation/form/select"
+                            fieldLabel="Course Level"
+                            name="./courseLevel"
+                            required="false">
+
+                        <items jcr:primaryType="nt:unstructured">
+                            <beginner
+                                    jcr:primaryType="nt:unstructured"
+                                    text="Beginner"
+                                    value="beginner"/>
+                            <intermediate
+                                    jcr:primaryType="nt:unstructured"
+                                    text="Intermediate"
+                                    value="intermediate"/>
+                            <advanced
+                                    jcr:primaryType="nt:unstructured"
+                                    text="Advanced"
+                                    value="advanced"/>
+                        </items>
+                    </courseLevel>
+                </items>
+            </personalData>
+        </items>
+    </content>
+</jcr:root>

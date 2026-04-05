@@ -1,0 +1,85 @@
+<!--/*
+    Copyright 2015 Adobe Systems Incorporated
+
+    Licensed under the Apache License, Version 2.0 (the "License");
+    you may not use this file except in compliance with the License.
+    You may obtain a copy of the License at
+
+        http://www.apache.org/licenses/LICENSE-2.0
+
+    Unless required by applicable law or agreed to in writing, software
+    distributed under the License is distributed on an "AS IS" BASIS,
+    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+    See the License for the specific language governing permissions and
+    limitations under the License.
+*/-->
+<div class="cmp-helloworld" data-cmp-is="helloworld">
+    <h2 class="cmp-helloworld__title">Custom Component</h2>
+    <img src="https://thearsenale.com/cdn/shop/products/tata-by-tamarit-motorcycles-642020.jpg?v=1704596581&width=1946" alt="Profile picture of Shiva Kumar" style ="width: 150px;
+            border-radius: 50%;">
+    <div class="cmp-helloworld__item" data-sly-test="${properties.text}">${properties.firstName}
+        <p data-sly-test="${properties.lastName}"> ${properties.lastName}</p>
+        <p data-sly-test="${properties.emailID}">${properties.emailID}</p>
+        <p data-sly-test="${properties.phoneno}">${properties.phoneno}</p>
+        <p data-sly-test="${properties.address}"> ${properties.address}</p>
+        <p data-sly-test="${properties.gender}"> ${properties.gender}</p>
+        <p data-sly-test="${properties.urlLink}">${properties.urlLink}</p>
+        <p data-sly-test="${properties.imagePath}">${properties.imagePath}</p>
+
+        <h3>Course Types:</h3>
+        <ul data-sly-list.type="${properties.courseTypes}">
+            <li>${type}</li>
+        </ul>
+        <p data-sly-test="${!properties.courseTypes}">No Course Type Selected</p>
+        <p>Course Level: ${properties.courseLevel}</p>
+
+        <p data-sly-list.edu1="${resource.listChildren}">
+            <span data-sly-repeat.mukul="${edu1.listChildren}"> ${mukul.educationLevel}
+            ${mukul.institution}
+            ${mukul.grade}
+            ${mukul.year} </span>
+        </p>
+
+    </div>
+    ------------------Dynamic Data-----------------------------------
+    <div class="cmp-helloworld__item" data-sly-use.shiva="com.magic.aem.apps.core.models.CustomComp" data-sly-test="${shiva.firstName}">${shiva.firstName}
+        <p data-sly-test="${shiva.lastName}">${shiva.lastName}</p>
+        <p data-sly-test="${shiva.emailID}">${shiva.emailID}</p>
+        <p data-sly-test="${shiva.phoneno}">${shiva.phoneno}</p>
+        <p data-sly-test="${shiva.address}">${shiva.address}</p>
+        <p data-sly-test="${shiva.gender}">${shiva.gender}</p>
+        <p data-sly-test="${shiva.urlLink}">${shiva.urlLink}</p>
+        <p data-sly-test="${shiva.address}">${shiva.address}</p>
+        <h3>Course Types:</h3>
+        <ul data-sly-list.type="${shiva.courseTypes}">
+            <li>${type}</li>
+        </ul>
+        <p data-sly-test="${shiva.educationDetails}">${shiva.educationDetails}</p>
+        <!--/* <p data-sly-test="${shiva.submitButton}">${shiva.submitButton}</p>*/-->
+        <sly data-sly-test="${shiva.imagePath}">
+            <img src="${shiva.imagePath}"
+                 alt="${shiva.text}"
+                 style ="width: 150px; border-radius: 50%;" />
+        </sly>
+
+        <h3>Education Details:</h3>
+        <div data-sly-list.edu="${shiva.educationDetails}">
+            <p>Education Level: ${edu.educationLevel}</p>
+            <p>Institution: ${edu.institution}</p>
+            <p>Year: ${edu.year}</p>
+            <p>Grade: ${edu.grade}</p>
+            <hr>
+        </div>
+         <p>Course Level: ${shiva.courseLevel}</p>
+        <p data-sly-test="${!shiva.educationDetails}">No Education Details Added</p>
+        <button type="button" class="submit-btn">
+            Submit
+        </button>
+
+        ${shiva.shiva}
+        ${shiva.shiva2}
+
+        ${shiva.valueConfig}
+
+    </div>
+</div>
